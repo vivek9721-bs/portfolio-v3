@@ -1,5 +1,8 @@
-"""Generates C:/portfolio-v3/index.html. Diagrams are static SVG (visible without JS); GSAP draws them."""
+"""Generates index.html from this script + page.css. Run: python build.py. Diagrams are static SVG (visible without JS); GSAP draws them."""
 from html import escape as E
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
 
 W, CY, BW, BH = 1100, 150, 170, 76
 
@@ -102,7 +105,7 @@ def results(rows):
         f'<div><dt>{E(k)}</dt><dd class="figure">{v}</dd></div>' for v, k in rows) + "</dl>"
 
 
-CSS = open("C:/portfolio-v3/page.css", encoding="utf-8").read()
+CSS = (HERE / "page.css").read_text(encoding="utf-8")
 
 html = f'''<!DOCTYPE html>
 <html lang="en">
@@ -217,5 +220,5 @@ html = f'''<!DOCTYPE html>
 </body>
 </html>
 '''
-open("C:/portfolio-v3/index.html", "w", encoding="utf-8").write(html)
+(HERE / "index.html").write_text(html, encoding="utf-8")
 print("written", len(html))
