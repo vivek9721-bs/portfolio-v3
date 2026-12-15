@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vivekvardhan Panchala, AI engineer: a lab notebook</title>
+<meta name="description" content="AI engineer from BITS Pilani who measures RAG, document readers and credit models before trusting them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;800&family=IBM+Plex+Mono:wght@400&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · shape: lab notebook, three experiment entries and a work log · genre: modern-minimal · theme: custom · job: hire · idea: "An instrumentation student's lab notebook: every AI system drawn as a signal chain, every claim logged as a measurement" · vibe: "graph pad, ballpoint notes, measured and plain"
+ * paper: oklch(97.2% 0.012 175) engineering pad green, grid at 24px · accent: oklch(47% 0.19 262) ballpoint blue, notes and the primary only · display: Rethink Sans 800 · body: Rethink Sans 400 · outlier: Caveat for handwritten annotations · mono: IBM Plex Mono for measured figures · hero: left-biased head and actions over the wired signal chain, drawn in 0.8s · nav: page head, name left and four anchors right on a ruled line · footer: two plain lines · imagery: none, the diagrams are the real systems · signature: pipeline diagrams that draw themselves with the scroll, annotated in ballpoint
+ * axes: light/grotesk-sans/cool · posture: Restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V5 · weakest: H, the experiment sections share one composition; the second sits on a tinted well and the third under a rule so the seams differ */
+/* Hallmark · waive 79 · the hero diagram svg fills y 500 to 860 below the actions · the signal chain is the hero visual and the linter reads svg as empty space */
+/* Hallmark · dismissed 58 · 82 words in the window holding the four-row FinVij log table, counted with its column heads */
+/* Hallmark · waive 47c · graph-pad grid under the whole notebook page · the user chose the graph-paper notebook look and the 24px grid is the unit the diagrams are drawn on */
+@import url("./tokens.css");
+@import url("./base.css");
+
+body {
+  background-color: var(--color-paper);
+  background-image:
+    linear-gradient(var(--color-grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid-major) 1px, transparent 1px),
+    linear-gradient(var(--color-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+}
+
+.skip { position: absolute; left: var(--space-md); top: var(--space-md); padding: var(--space-xs) var(--space-sm); background: var(--color-ink); color: var(--color-paper); transform: translateY(-200%); }
+.skip:focus-visible { transform: none; }
+
+/* page head */
+.head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); padding-block: var(--space-lg); border-bottom: var(--rule-hair) solid var(--color-ink); }
+.wordmark { font-family: var(--font-display); font-weight: 800; font-size: var(--text-lg); letter-spacing: -0.015em; text-decoration: none; white-space: nowrap; }
+.head nav { display: flex; gap: var(--space-lg); }
+.head nav a { text-decoration: none; font-size: var(--text-md); color: var(--color-ink-2); white-space: nowrap; transition: color var(--dur-short) var(--ease-out); }
+.head nav a:hover { color: var(--color-accent); text-decoration: underline; }
+.head nav a:active { color: var(--color-ink); }
+
+/* hero */
+.hero { padding-block: var(--space-2xl) var(--space-lg); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
+.hero h1 { font-size: var(--text-display); font-weight: 800; line-height: 1.02; letter-spacing: -0.035em; max-width: 14ch; }
+.lede { font-size: var(--text-lead); color: var(--color-ink-2); margin-top: var(--space-md); max-width: 46ch; }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-lg); }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding-inline: var(--space-lg); border-radius: var(--radius-card); border: var(--rule-hair) solid var(--color-accent); background: var(--color-accent); color: var(--color-accent-ink); font-weight: 800; text-decoration: none; white-space: nowrap; transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-out); }
+.btn:hover { background: var(--color-ink); border-color: var(--color-ink); }
+.btn:active { transform: translateY(1px); }
+.btn.ghost { background: transparent; color: var(--color-ink); border-color: var(--color-ink); }
+.btn.ghost:hover { background: var(--color-paper-3); }
+
+/* figures */
+.fig { margin: 0; }
+.swipe { display: none; font-size: var(--text-sm); color: var(--color-muted); margin-bottom: var(--space-xs); }
+.scroller { overflow-x: auto; }
+.diagram { width: 100%; height: auto; min-width: 900px; }
+.fig figcaption { font-size: var(--text-sm); color: var(--color-muted); margin-top: var(--space-xs); }
+.diagram .box { fill: var(--color-block); stroke: var(--color-ink); stroke-width: 1.5; }
+.diagram .w { fill: none; stroke: var(--color-ink); stroke-width: 1.5; }
+.diagram .dot, .diagram .ah { fill: var(--color-ink); }
+.diagram .n { fill: none; stroke: var(--color-accent); stroke-width: 1.6; stroke-linecap: round; }
+.diagram .lab { font-family: var(--font-display); font-weight: 800; font-size: 18px; fill: var(--color-ink); text-anchor: middle; }
+.diagram .sub { font-family: var(--font-mono); font-size: 14px; fill: var(--color-muted); text-anchor: middle; }
+.diagram .hand { font-family: var(--font-outlier); font-weight: 600; font-size: 25px; fill: var(--color-accent); }
+
+/* experiments */
+.exp { padding-block: var(--space-4xl) 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+.exp.well { background: var(--color-paper-2); padding-block: var(--space-3xl); margin-top: var(--space-4xl); }
+.exp.well > .container { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+.exp.ruled { margin-top: var(--space-3xl); padding-top: var(--space-3xl); border-top: var(--rule-hair) solid var(--color-ink); }
+.exp-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--gap-columns); align-items: end; }
+.exp h2, .log h2, .contact h2 { font-size: var(--text-section); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; max-width: 18ch; }
+.exp-head p { font-size: var(--text-lead); color: var(--color-ink-2); max-width: 52ch; }
+.exp-head strong { color: var(--color-ink); font-weight: 800; }
+.results { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; }
+.results > div { border-top: var(--rule-hair) solid var(--color-ink); padding: var(--space-md) var(--space-lg) 0 0; }
+.results > div + div { border-left: var(--rule-hair) solid var(--color-rule); padding-left: var(--space-lg); }
+.results dd { margin: 0; font-family: var(--font-mono); font-size: var(--text-3xl); line-height: 1.1; }
+.results dt { font-size: var(--text-sm); color: var(--color-muted); margin-top: var(--space-2xs); }
+.results > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.more { justify-self: start; font-weight: 800; color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; transition: color var(--dur-short) var(--ease-out); }
+.more:hover { color: var(--color-accent); }
+.more:active { color: var(--color-ink-2); }
+
+/* log */
+.log { padding-block: var(--space-4xl) 0; }
+.cap { color: var(--color-muted); margin-top: var(--space-xs); }
+.log table { width: 100%; border-collapse: collapse; margin-top: var(--space-xl); background: var(--color-block); }
+.log th, .log td { text-align: left; vertical-align: top; padding: var(--space-md) var(--space-md) var(--space-md) 0; border-bottom: var(--rule-hair) solid var(--color-rule); }
+.log th:first-child, .log td:first-child { padding-left: var(--space-md); }
+.log thead th { font-size: var(--text-sm); color: var(--color-muted); font-weight: 400; border-bottom-color: var(--color-ink); white-space: nowrap; }
+.log tbody th { font-weight: 800; white-space: nowrap; }
+.log td.figure { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--color-ink); }
+
+/* contact */
+.contact { padding-block: var(--space-4xl) var(--space-3xl); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap-columns); align-items: end; }
+.reach { margin: 0; border-top: var(--rule-hair) solid var(--color-ink); }
+.reach > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: var(--space-md); padding-block: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); align-items: baseline; }
+.reach dt { font-size: var(--text-sm); color: var(--color-muted); }
+.reach dd { margin: 0; min-width: 0; }
+.reach a { font-weight: 800; font-size: var(--text-lg); white-space: nowrap; transition: color var(--dur-short) var(--ease-out); }
+.reach a:hover { color: var(--color-accent); }
+.reach a:active { color: var(--color-ink-2); }
+.reach .mail { color: var(--color-accent); text-decoration-thickness: 2px; }
+.reach .mail:hover { color: var(--color-ink); }
+
+.foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-md); padding-block: var(--space-lg); border-top: var(--rule-hair) solid var(--color-ink); color: var(--color-muted); font-size: var(--text-sm); }
+
+@media (max-width: 60rem) {
+  .head nav { gap: var(--space-md); }
+  .head { flex-wrap: wrap; }
+  .head nav { overflow-x: auto; max-width: 100%; }
+  .exp-head { grid-template-columns: minmax(0, 1fr); }
+  .results { grid-template-columns: minmax(0, 1fr); }
+  .results > div + div { border-left: 0; padding-left: 0; }
+  .results > div { padding-bottom: var(--space-md); }
+  .log table, .log thead, .log tbody, .log tr, .log th, .log td { display: block; }
+  .log thead { display: none; }
+  .log tr { border-bottom: var(--rule-hair) solid var(--color-rule); padding-block: var(--space-sm); }
+  .log th, .log td { border: 0; padding: var(--space-2xs) var(--space-md); }
+  .diagram { min-width: 900px; }
+  .swipe { display: block; }
+  .contact { grid-template-columns: minmax(0, 1fr); }
+  .reach > div { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }
+  .reach a { font-size: var(--text-md); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn, .more, .reach a, .head nav a { transition: none; }
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the experiments</a>
+<header class="container head">
+  <a class="wordmark" href="#top" aria-label="Vivekvardhan Panchala, home">Vivekvardhan Panchala</a>
+  <nav aria-label="Sections"><a href="#experiments">Experiments</a><a href="#log">FinVij log</a><a href="#contact">Contact</a><a href="resume.pdf">Résumé</a></nav>
+</header>
+
+<main id="main">
+<section class="container hero" id="top">
+  <div class="hero-text">
+    <h1>I measure AI before I trust&nbsp;it.</h1>
+    <p class="lede">AI engineer building RAG, document readers and credit models that show evidence.</p>
+    <div class="actions"><a class="btn" href="mailto:panchalavivek39@gmail.com">Email me</a><a class="btn ghost" href="resume.pdf">Download résumé</a></div>
+  </div>
+  <figure class="fig"><div class="scroller" tabindex="0" role="region" aria-label="Diagram, scrolls sideways on small screens"><svg class="diagram" viewBox="0 34 1100 236" role="img" aria-label="Diagram: how every system here is wired: input, model reads, code checks, decision"><g class="stage"><rect class="ln box" x="20.0" y="112.0" width="170" height="76" rx="4" pathLength="1"/><text class="tx lab" x="105.0" y="146.0">Input</text><text class="tx sub" x="105.0" y="168.0">PDF, photo, call</text></g><g class="wire"><circle class="tx dot" cx="190.0" cy="150" r="3"/><path class="ln w" d="M 190.0 150 H 316.6666666666667" pathLength="1"/><path class="tx ah" d="M307.6666666666667 145 L316.6666666666667 150 L307.6666666666667 155 Z"/></g><g class="stage"><rect class="ln box" x="316.6666666666667" y="112.0" width="170" height="76" rx="4" pathLength="1"/><text class="tx lab" x="401.6666666666667" y="146.0">Model reads</text><text class="tx sub" x="401.6666666666667" y="168.0">LLM or VLM</text></g><g class="note"><path class="ln n" d="M367.6666666666667 76.0 Q355.6666666666667 91.0 393.6666666666667 106.0" pathLength="1"/><path class="ln n" d="M385.6666666666667 102.0 L393.6666666666667 106.0 L387.6666666666667 112.0" pathLength="1"/><text class="tx hand" x="371.6666666666667" y="68.0">writes, never decides</text></g><g class="wire"><circle class="tx dot" cx="486.6666666666667" cy="150" r="3"/><path class="ln w" d="M 486.6666666666667 150 H 613.3333333333334" pathLength="1"/><path class="tx ah" d="M604.3333333333334 145 L613.3333333333334 150 L604.3333333333334 155 Z"/></g><g class="stage"><rect class="ln box" x="613.3333333333334" y="112.0" width="170" height="76" rx="4" pathLength="1"/><text class="tx lab" x="698.3333333333334" y="146.0">Code checks</text><text class="tx sub" x="698.3333333333334" y="168.0">rules, validators</text></g><g class="note"><path class="ln n" d="M664.3333333333334 220.0 Q652.3333333333334 207.0 690.3333333333334 194.0" pathLength="1"/><path class="ln n" d="M682.3333333333334 198.0 L690.3333333333334 194.0 L684.3333333333334 188.0" pathLength="1"/><text class="tx hand" x="668.3333333333334" y="244.0">every digit, every quote</text></g><g class="wire"><circle class="tx dot" cx="783.3333333333334" cy="150" r="3"/><path class="ln w" d="M 783.3333333333334 150 H 910.0" pathLength="1"/><path class="tx ah" d="M901.0 145 L910.0 150 L901.0 155 Z"/></g><g class="stage"><rect class="ln box" x="910.0" y="112.0" width="170" height="76" rx="4" pathLength="1"/><text class="tx lab" x="995.0" y="146.0">Decision</text><text class="tx sub" x="995.0" y="168.0">accept or review</text></g></svg></div><p class="swipe">Swipe the diagrams sideways.</p><figcaption>Fig. 0. How every system below is wired. Electronics and Instrumentation at BITS Pilani, class of 2027.</figcaption></figure>
+</section>
+
+<section class="container exp" id="experiments">
+  <div class="exp-head"><h2>Did management deliver?</h2>
+  <p><strong>Hypothesis.</strong> A retrieval system can check every numeric promise in three years of Bajaj Finance earnings calls without inventing one quote.</p></div>
+  <figure class="fig"><div class="scroller" tabindex="0" role="region" aria-label="Diagram, scrolls sideways on small screens"><svg class="diagram" viewBox="0 34 1100 236" role="img" aria-label="Diagram: guidance tracker pipeline from call transcripts to verified verdicts"><g class="stage"><rect class="ln box" x="20.0" y="112.0" width="170" height="76" rx="4" pathLength="1"/><text class="tx lab" x="105.0" y="146.0">Call PDFs</text><text class="tx sub" x="105.0" y="168.0">10 calls, 939 turns</text></g><g class="wire"><circle class="tx dot" cx="190.0" cy="150" r="3"/><path class="ln w" d="M 190.0 150 H 242.5" pathLength="1"/><path class="tx ah" d="M233.5 145 L242.5 150 L233.5 155 Z"/></g><g class="stage"><rect class="ln box" x="242.5" y="112.0" width="170" height="76" rx="4" pathLength="1"/><text class="tx lab" x="327.5" y="146.0">Hybrid retrieval</text><text class="tx sub" x="327.5" y="168.0">BM25 + BGE, RRF</text></g><g class="note"><path class="ln n" d="M293.5 76.0 Q281.5 91.0 319.5 106.0" pathLength="1"/><path class="ln n" d="M311.5 102.0 L319.5 106.0 L313.5 112.0" pathLength="1"/><text class="tx hand" x="297.5" y="68.0">MRR 0.707</text></g><g class="wire"><circle class="tx dot" cx="412.5" cy="150" r="3"/><path class="ln w" d="M 412.5 150 H 465.0" pathLength="1"/><path class="tx ah" d="M456.0 145 L465.0 150 L456.0 155 Z"/></g><g class="stage"><rect class="ln box" x="465.0" y="112.0" width="170" height="76" rx="4" pathLength="1"/><text class="tx lab" x="550.0" y="146.0">Gemini extract</text><text class="tx sub" x="550.0" y="168.0">schema, temp 0</text></g><g class="wire"><circle class="tx dot" cx="635.0" cy="150" r="3"/><path class="ln w" d="M 635.0 150 H 687.5" pathLength="1"/><path class="tx ah" d="M678.5 145 L687.5 150 L678.5 155 Z"/></g><g class="stage"><rect class="ln box" x="687.5" y="112.0" width="170" height="76" rx="4" pathLength="1"/><text class="tx lab" x="772.5" y="146.0">Quote check</text><text class="tx sub" x="772.5" y="168.0">fuzzy match</text></g><g class="note"><path class="ln n" d="M738.5 220.0 Q726.5 207.0 764.5 194.0" pathLength="1"/><path class="ln n" d="M756.5 198.0 L764.5 194.0 L758.5 188.0" pathLength="1"/><text class="tx hand" x="742.5" y="244.0">0 of 54 failed</text></g><g class="wire"><circle class="tx dot" cx="857.5" cy="150" r="3"/><path class="ln w" d="M 857.5 150 H 910.0" pathLength="1"/><path class="tx ah" d="M901.0 145 L910.0 150 L901.0 155 Z"/></g><g class="stage"><rect class="ln box" x="910.0" y="112.0" width="170" height="76" rx="4" pathLength="1"/><text class="tx lab" x="995.0" y="146.0">Verdict</text><text class="tx sub" x="995.0" y="168.0">later calls only</text></g></svg></div><figcaption>Fig. 1. Guidance tracker, drawn as you scroll.</figcaption></figure>
+  <dl class="results"><div><dt>hybrid retrieval MRR</dt><dd class="figure">0.707</dd></div><div><dt>quotes that failed verification</dt><dd class="figure">0 of 54</dd></div><div><dt>checkable promises kept</dt><dd class="figure">11 of 12</dd></div></dl>
+  <a class="more" href="https://github.com/vivek9721-bs/nbfc-guidance-tracker">Read the guidance tracker code</a>
+</section>
+
+<section class="exp well"><div class="container">
+  <div class="exp-head"><h2>Why was this loan rejected?</h2>
+  <p><strong>Hypothesis.</strong> A points scorecard can nearly match LightGBM and still tell every rejected applicant their real reasons.</p></div>
+  <figure class="fig"><div class="scroller" tabindex="0" role="region" aria-label="Diagram, scrolls sideways on small screens"><svg class="diagram" viewBox="0 34 1100 236" role="img" aria-label="Diagram: credit explainer pipeline from application to reason letter"><g class="stage"><rect class="ln box" x="20.0" y="112.0" width="170" height="76" rx="4" pathLength="1"/><text class="tx lab" x="105.0" y="146.0">Applications</text><text class="tx sub" x="105.0" y="168.0">307K, Home Credit</text></g><g class="wire"><circle class="tx dot" cx="190.0" cy="150" r="3"/><path class="ln w" d="M 190.0 150 H 242.5" pathLength="1"/><path class="tx ah" d="M233.5 145 L242.5 150 L233.5 155 Z"/></g><g class="stage"><rect class="ln box" x="242.5" y="112.0" width="170" height="76" rx="4" pathLength="1"/><text class="tx lab" x="327.5" y="146.0">WoE binning</text><text class="tx sub" x="327.5" y="168.0">16 features</text></g><g class="note"><path class="ln n" d="M293.5 76.0 Q281.5 91.0 319.5 106.0" pathLength="1"/><path class="ln n" d="M311.5 102.0 L319.5 106.0 L313.5 112.0" pathLength="1"/><text class="tx hand" x="297.5" y="68.0">monotonic bins</text></g><g class="wire"><circle class="tx dot" cx="412.5" cy="150" r="3"/><path class="ln w" d="M 412.5 150 H 465.0" pathLength="1"/><path class="tx ah" d="M456.0 145 L465.0 150 L456.0 155 Z"/></g><g class="stage"><rect class="ln box" x="465.0" y="112.0" width="170" height="76" rx="4" pathLength="1"/><text class="tx lab" x="550.0" y="146.0">Scorecard</text><text class="tx sub" x="550.0" y="168.0">logistic to points</text></g><g class="wire"><circle class="tx dot" cx="635.0" cy="150" r="3"/><path class="ln w" d="M 635.0 150 H 687.5" pathLength="1"/><path class="tx ah" d="M678.5 145 L687.5 150 L678.5 155 Z"/></g><g class="stage"><rect class="ln box" x="687.5" y="112.0" width="170" height="76" rx="4" pathLength="1"/><text class="tx lab" x="772.5" y="146.0">Reason codes</text><text class="tx sub" x="772.5" y="168.0">points lost</text></g><g class="note"><path class="ln n" d="M738.5 220.0 Q726.5 207.0 764.5 194.0" pathLength="1"/><path class="ln n" d="M756.5 198.0 L764.5 194.0 L758.5 188.0" pathLength="1"/><text class="tx hand" x="742.5" y="244.0">0.024 Gini behind LightGBM</text></g><g class="wire"><circle class="tx dot" cx="857.5" cy="150" r="3"/><path class="ln w" d="M 857.5 150 H 910.0" pathLength="1"/><path class="tx ah" d="M901.0 145 L910.0 150 L901.0 155 Z"/></g><g class="stage"><rect class="ln box" x="910.0" y="112.0" width="170" height="76" rx="4" pathLength="1"/><text class="tx lab" x="995.0" y="146.0">Letter</text><text class="tx sub" x="995.0" y="168.0">Gemini, guarded</text></g></svg></div><figcaption>Fig. 2. Credit decision explainer.</figcaption></figure>
+  <dl class="results"><div><dt>Gini given up against LightGBM</dt><dd class="figure">0.024</dd></div><div><dt>letters passing the compliance check</dt><dd class="figure">20 of 20</dd></div><div><dt>of defaults in the riskiest 30%</dt><dd class="figure">62%</dd></div></dl>
+  <a class="more" href="https://github.com/vivek9721-bs/credit-decision-explainer">Read the credit explainer code</a>
+</div></section>
+
+<section class="container exp ruled">
+  <div class="exp-head"><h2>Reading Indian KYC documents</h2>
+  <p><strong>Hypothesis.</strong> A cheap CPU reader with strict validators can beat a fine-tuned vision model on PAN and Aadhaar.</p></div>
+  <figure class="fig"><div class="scroller" tabindex="0" role="region" aria-label="Diagram, scrolls sideways on small screens"><svg class="diagram" viewBox="0 0 1100 300" role="img" aria-label="Diagram: document reader pipeline with a GPU vision model and a CPU OCR reader in parallel"><g class="stage"><rect class="ln box" x="20.0" y="112.0" width="170" height="76" rx="4" pathLength="1"/><text class="tx lab" x="105.0" y="146.0">Upload</text><text class="tx sub" x="105.0" y="168.0">PDF or photo</text></g><g class="wire"><circle class="tx dot" cx="190.0" cy="150" r="3"/><path class="ln w" d="M 190.0 150 H 242.5" pathLength="1"/><path class="tx ah" d="M233.5 145 L242.5 150 L233.5 155 Z"/></g><g class="stage"><rect class="ln box" x="242.5" y="112.0" width="170" height="76" rx="4" pathLength="1"/><text class="tx lab" x="327.5" y="146.0">Quality gate</text><text class="tx sub" x="327.5" y="168.0">blur, skew, crop</text></g><g class="wire"><circle class="tx dot" cx="412.5" cy="150" r="3"/><path class="ln w" d="M 412.5 150 H 438.75 V 95 H 465.0" pathLength="1"/><path class="tx ah" d="M456.0 90 L465.0 95 L456.0 100 Z"/></g><g class="wire"><circle class="tx dot" cx="412.5" cy="150" r="3"/><path class="ln w" d="M 412.5 150 H 438.75 V 205 H 465.0" pathLength="1"/><path class="tx ah" d="M456.0 200 L465.0 205 L456.0 210 Z"/></g><g class="stage"><rect class="ln box" x="465.0" y="64" width="170" height="62" rx="4" pathLength="1"/><text class="tx lab" x="550.0" y="91.0">Qwen3-VL</text><text class="tx sub" x="550.0" y="113.0">GPU, fine-tuned</text></g><g class="stage"><rect class="ln box" x="465.0" y="174" width="170" height="62" rx="4" pathLength="1"/><text class="tx lab" x="550.0" y="201.0">RapidOCR</text><text class="tx sub" x="550.0" y="223.0">CPU, rules</text></g><g class="note"><path class="ln n" d="M516.0 28 Q504.0 43.0 542.0 58" pathLength="1"/><path class="ln n" d="M534.0 54 L542.0 58 L536.0 64" pathLength="1"/><text class="tx hand" x="520.0" y="20">97.0% fields</text></g><g class="note"><path class="ln n" d="M516.0 268 Q504.0 255.0 542.0 242" pathLength="1"/><path class="ln n" d="M534.0 246 L542.0 242 L536.0 236" pathLength="1"/><text class="tx hand" x="520.0" y="292">90.9% PAN</text></g><g class="wire"><circle class="tx dot" cx="635.0" cy="95" r="3"/><path class="ln w" d="M 635.0 95 H 661.25 V 150 H 687.5" pathLength="1"/><path class="tx ah" d="M678.5 145 L687.5 150 L678.5 155 Z"/></g><g class="wire"><circle class="tx dot" cx="635.0" cy="205" r="3"/><path class="ln w" d="M 635.0 205 H 661.25 V 150 H 687.5" pathLength="1"/><path class="tx ah" d="M678.5 145 L687.5 150 L678.5 155 Z"/></g><g class="stage"><rect class="ln box" x="687.5" y="112.0" width="170" height="76" rx="4" pathLength="1"/><text class="tx lab" x="772.5" y="146.0">Validators</text><text class="tx sub" x="772.5" y="168.0">Verhoeff, regex</text></g><g class="wire"><circle class="tx dot" cx="857.5" cy="150" r="3"/><path class="ln w" d="M 857.5 150 H 910.0" pathLength="1"/><path class="tx ah" d="M901.0 145 L910.0 150 L901.0 155 Z"/></g><g class="stage"><rect class="ln box" x="910.0" y="112.0" width="170" height="76" rx="4" pathLength="1"/><text class="tx lab" x="995.0" y="146.0">Decision</text><text class="tx sub" x="995.0" y="168.0">accept or review</text></g></svg></div><figcaption>Fig. 3. Document reader built at FinVij. The code is private.</figcaption></figure>
+  <dl class="results"><div><dt>vision model fields on 200 unseen documents</dt><dd class="figure">97.0%</dd></div><div><dt>PANs with every field right on CPU</dt><dd class="figure">90.9%</dd></div><div><dt>per native PDF</dt><dd class="figure">&lt;&nbsp;0.5&nbsp;s</dd></div></dl>
+</section>
+
+<section class="container log" id="log">
+  <h2>Six months at FinVij, logged</h2>
+  <p class="cap">AI and ML intern, Practice School II, July to December 2026.</p>
+  <table>
+    <thead><tr><th scope="col">System</th><th scope="col">What I did</th><th scope="col">Measured</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Vision model</th><td>Retrained Qwen3-VL 4B</td><td class="figure">94.8% to 97.0%</td></tr>
+      <tr><th scope="row">PAN and Aadhaar</th><td>Moved to RapidOCR on CPU</td><td class="figure">87.9% to 90.9%, 59.4% to 83.2%</td></tr>
+      <tr><th scope="row">Business documents</th><td>CPU reader for GST, payslips, Udyam</td><td class="figure">100% latest GST set</td></tr>
+      <tr><th scope="row">Default scorecard</th><td>18-month model, 4.4M bureau records</td><td class="figure">3 leaks caught</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="container contact" id="contact">
+  <div class="contact-text">
+    <h2>Bring me a model you don’t trust.</h2>
+    <p class="lede">Open to AI and ML engineering roles, in fintech or anywhere accuracy matters.</p>
+  </div>
+  <dl class="reach">
+    <div><dt>Email</dt><dd><a class="mail" href="mailto:panchalavivek39@gmail.com">panchalavivek39@gmail.com</a></dd></div>
+    <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/vivekvardhan-panchala-b396532a6">vivekvardhan-panchala</a></dd></div>
+    <div><dt>GitHub</dt><dd><a href="https://github.com/vivek9721-bs">vivek9721-bs</a></dd></div>
+    <div><dt>Résumé</dt><dd><a href="resume.pdf">One page, PDF</a></dd></div>
+  </dl>
+</section>
+</main>
+
+<footer class="container foot"><p>Vivekvardhan Panchala, Hyderabad, 2026.</p><p>Diagrams drawn in SVG.</p></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script>
+(() => {
+  if (!window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+  const mm = gsap.matchMedia();
+  mm.add("(prefers-reduced-motion: no-preference)", () => {
+    document.querySelectorAll("svg.diagram").forEach((svg) => {
+      const inHero = !!svg.closest(".hero");
+      const lines = svg.querySelectorAll(".ln"), marks = svg.querySelectorAll(".tx");
+      gsap.set(lines, { strokeDasharray: 1, strokeDashoffset: 1 });
+      gsap.set(marks, { opacity: 0 }); gsap.set(svg.querySelectorAll(".box"), { fillOpacity: 0 });
+      const tl = gsap.timeline(inHero ? { delay: 0.15 } : {
+        scrollTrigger: { trigger: svg, start: "top 85%", end: "bottom 50%", scrub: 0.6 } });
+      svg.querySelectorAll(":scope > g").forEach((g) => {
+        const l = g.querySelectorAll(".ln"), m = g.querySelectorAll(".tx");
+        if (l.length) tl.to(l, { strokeDashoffset: 0, duration: 0.5, ease: "none" });
+        const bx = g.querySelectorAll(".box"); if (bx.length) tl.to(bx, { fillOpacity: 1, duration: 0.25 }, "-=0.2");
+        if (m.length) tl.to(m, { opacity: 1, duration: 0.25, ease: "power2.out" }, "-=0.15");
+      });
+      if (inHero) tl.duration(0.8);
+    });
+  });
+})();
+</script>
+</body>
+</html>
